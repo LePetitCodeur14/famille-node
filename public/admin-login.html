@@ -1,0 +1,11 @@
+<meta name="viewport"
+content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<input id="a" type="password"><button onclick="go()">OK</button>
+<script>
+function go(){
+fetch('/admin-login',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({adminCode:a.value})})
+.then(r=>r.json()).then(d=>d.success?location='admin.html':alert('Erreur'))
+}
+</script>

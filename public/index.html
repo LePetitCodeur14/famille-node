@@ -1,0 +1,13 @@
+<meta name="viewport"
+content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<h2>Connexion Famille</h2>
+<input id="id"><input id="code" type="password">
+<button onclick="go()">Entrer</button>
+<script>
+function go(){
+fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({familyId:id.value,familyCode:code.value})})
+.then(r=>r.json()).then(d=>d.success?location='home.html':alert('Erreur'))
+}
+</script>

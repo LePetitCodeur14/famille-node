@@ -1,0 +1,12 @@
+<meta name="viewport"
+content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<textarea id="i"></textarea><textarea id="c"></textarea>
+<button onclick="save()">Save</button>
+<script>
+fetch('/data').then(r=>r.json()).then(d=>{i.value=d.infoFamille;c.value=d.contactFamille})
+function save(){
+fetch('/update',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({info:i.value,contact:c.value})})
+}
+</script>
